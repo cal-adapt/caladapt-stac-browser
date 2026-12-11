@@ -26,7 +26,10 @@ const ignoreMetadata = (object, fields) => fields.concat([
   // Shown as tables by the Cal-Adapt Dataset Overview widget
   'caladapt:variable_labels',
   'caladapt:station_labels',
-  'caladapt:boundary_labels'
+  'caladapt:boundary_labels',
+  // Collection summaries repeat the Dataset Overview with raw values. Fields the
+  // collection also sets itself (e.g. caladapt:source) keep showing as before.
+  ...Object.keys(object.summaries || {}).filter(key => !(key in object))
 ]);
 
 export { ignoreMetadata };
